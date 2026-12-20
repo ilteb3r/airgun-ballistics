@@ -17,6 +17,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0e);--ink:light-dark(#111827,#f3f4f6);--mut:light-dark(#4b5563,#9ca3af);--pan:light-dark(#f9fafb,#141518);--line:light-dark(#e5e7eb,#2a2d33);--acc:#FECE14;--hl:light-dark(#fff4bf,#3a3104);--traj:light-dark(#111827,#FECE14);--danger:#DC2626}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -28,7 +29,7 @@ h3{font:600 20px/1.2 Poppins,system-ui,sans-serif;margin:32px 0 8px}
 p{margin:0 0 12px;max-width:70ch}
 .band{padding:clamp(24px,4vw,48px) max(4vw,16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.hero{background:#000;color:#f9fafb;color-scheme:dark;--ink:#f9fafb;--mut:#a1a1aa;--pan:#111113;--line:#2e2e33;--bg:#111113}
+.hero{background:light-dark(#fff,#000);color:var(--ink);border-bottom:1px solid var(--line);--ink:light-dark(#111827,#f9fafb);--mut:light-dark(#4b5563,#a1a1aa);--pan:light-dark(#f9fafb,#111113);--line:light-dark(#e5e7eb,#2e2e33);--bg:light-dark(#fff,#111113);--dial:light-dark(#f9fafb,#111113);--dline:light-dark(#d1d5db,#3f3f46);--tick:light-dark(#9ca3af,#52525b)}
 .alt{background:var(--pan);border-block:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
 nav{display:flex;gap:4px 24px;margin-bottom:24px}
@@ -51,30 +52,28 @@ button.pri:hover{filter:brightness(.95)}
 @media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 #scope{width:100%;max-width:420px;display:block;margin:0 auto 24px}
 .read{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.big{font-size:clamp(52px,9vw,72px);color:var(--acc)}
-.read span:last-child{font:600 24px Poppins,sans-serif;color:#d4d4d8}
+.big{font-size:clamp(52px,9vw,72px);color:light-dark(#111827,#FECE14);text-decoration:underline;text-decoration-color:light-dark(#FECE14,transparent);text-decoration-thickness:8px;text-underline-offset:8px}
+.read span:last-child{font:600 24px Poppins,sans-serif;color:var(--mut)}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.chip{background:#111113;border:1px solid #2e2e33;border-radius:8px;padding:12px 16px;font-size:14px;color:#a1a1aa}
-.chip b{display:block;font-size:28px;color:#f9fafb;margin:4px 0 2px}
+.chip{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--mut)}
+.chip b{display:block;font-size:28px;color:var(--ink);margin:4px 0 2px}
 .step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
 .step button{padding:0;font-size:22px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);font-size:15px}
 .seg input{width:18px;min-height:0;accent-color:var(--acc)}
-.seg label:has(:checked){border-color:var(--acc);background:#1c1802}
+.seg label:has(:checked){border-color:var(--acc);background:var(--hl)}
 .sub{margin-top:16px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:4px}
 .wind{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
 @media(max-width:480px){.wind{grid-template-columns:minmax(0,1fr)}#wdial{max-width:240px;margin:0 auto}}
 #wdial{width:100%;display:block;touch-action:none;cursor:pointer}
-#wtext{font-size:15px;color:#d4d4d8;margin:0}
-#wtext b{color:#fff}
+#wtext{font-size:15px;color:var(--ink);margin:0}
 nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
 #sheet{width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation;cursor:crosshair}
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 16px}
 .stat{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px;color:var(--mut)}
 .stat b{display:block;font:700 clamp(30px,5vw,42px)/1.1 Poppins,system-ui,sans-serif;color:var(--ink);margin:4px 0 2px}
-#correct .seg label:has(:checked){background:var(--hl)}
 #dotsIn>label:first-child{grid-column:1/-1}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
 .row label{flex:1 1 150px;max-width:280px}
@@ -100,9 +99,14 @@ footer{font-size:14px;color:var(--mut)}
 <div class="wrap">
   <div class="bar">
     <h1>Airgun ballistics</h1>
-    <label style="width:min(100%,240px)">Units
+    <div class="row" style="margin:0;flex:1 1 300px;justify-content:flex-end">
+    <label>Theme
+      <select id="look"><option value="auto">Match my phone</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <label>Units
       <select id="units"><option value="imp">Yards, fps, inches</option><option value="met">Metres, m/s, mm</option></select>
     </label>
+    </div>
   </div>
   <nav class="scroll"><a href="#calculator">Calculator</a><a href="#trajectory">Trajectory</a><a href="#dope">Dope card</a><a href="#setup">Rifle and pellet</a><a href="#correct">Shot correction</a></nav>
 
@@ -518,16 +522,17 @@ let copyText='';
 function drawDial(){
   const c=+$('clock').value,sp=num('wind')||0,th=c*Math.PI/6,R=66;
   const P=(r,a)=>[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)];
-  let o=`<circle r="104" fill="#111113" stroke="#3f3f46" stroke-width="2"/>`;
+  let o=`<circle r="104" fill="var(--dial)" stroke="var(--dline)" stroke-width="2"/>`;
   for(let h=1;h<=12;h++){const a=h*Math.PI/6,[x,y]=P(84,a),[x1,y1]=P(100,a),[x2,y2]=P(94,a),on=h===c;
-    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#52525b" stroke-width="2"/>`;
-    o+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="${on?17:14}" font-weight="${on?700:500}" fill="${on?'#FECE14':'#a1a1aa'}">${h}</text>`}
-  o+=`<line x1="0" y1="0" x2="0" y2="-60" stroke="#71717a" stroke-width="1.5" stroke-dasharray="3 4"/>`;
-  o+=`<text x="0" y="-48" text-anchor="middle" font-size="11" fill="#a1a1aa" transform="translate(-14 0) rotate(-90 0 -48)">target</text>`;
+    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tick)" stroke-width="2"/>`;
+    if(on)o+=`<circle cx="${x}" cy="${y}" r="12" fill="#FECE14"/>`;
+    o+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="${on?16:14}" font-weight="${on?700:500}" fill="${on?'#111827':'var(--mut)'}">${h}</text>`}
+  o+=`<line x1="0" y1="0" x2="0" y2="-60" stroke="var(--tick)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  o+=`<text x="0" y="-48" text-anchor="middle" font-size="11" fill="var(--mut)" transform="translate(-14 0) rotate(-90 0 -48)">target</text>`;
   const [sx,sy]=P(R,th),[ex,ey]=P(R-14,th+Math.PI),[hx,hy]=P(R,th+Math.PI),a1=P(R-18,th+Math.PI+.22),a2=P(R-18,th+Math.PI-.22);
-  o+=`<g opacity="${sp>0?1:.3}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#FECE14" stroke-width="7" stroke-linecap="round"/>`;
-  o+=`<polygon points="${hx},${hy} ${a1} ${a2}" fill="#FECE14"/><circle cx="${sx}" cy="${sy}" r="8" fill="#111113" stroke="#FECE14" stroke-width="3"/></g>`;
-  o+=`<circle r="9" fill="#f9fafb"/><text x="0" y="26" text-anchor="middle" font-size="11" fill="#d4d4d8">you</text>`;
+  o+=`<g opacity="${sp>0?1:.3}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#111827" stroke-width="10" stroke-linecap="round"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#FECE14" stroke-width="6" stroke-linecap="round"/>`;
+  o+=`<polygon points="${hx},${hy} ${a1} ${a2}" fill="#FECE14" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="8" fill="#FECE14" stroke="#111827" stroke-width="2"/></g>`;
+  o+=`<circle r="9" fill="var(--ink)"/><text x="0" y="26" text-anchor="middle" font-size="11" fill="var(--mut)">you</text>`;
   $('wdial').innerHTML=o;
   const to=(c+6-1)%12+1,f=Math.abs(Math.sin(th)),dir=Math.sin(th)>.01?'left':Math.sin(th)<-.01?'right':'';
   const val=f>.99?'Full value':f>.8?'Nearly full value':f>.4?'Half value':'No crosswind';
@@ -592,6 +597,15 @@ $('cCentre').addEventListener('click',()=>{sheet.aim=[105,148.5];store.set('agb-
 $('cclick').innerHTML=$('click').innerHTML;
 $('cclick').addEventListener('change',()=>{$('click').value=$('cclick').value;update()});
 
+/* ---------- theme ---------- */
+function applyLook(){
+  const v=$('look').value,r=document.documentElement;
+  if(v==='auto')r.removeAttribute('data-look');else r.setAttribute('data-look',v);
+  const dark=v==='dark'||(v==='auto'&&getComputedStyle(r).colorScheme.trim()==='dark')||(v==='auto'&&!/light/.test(getComputedStyle(r).colorScheme)&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content=dark?'#000000':'#ffffff';
+}
+$('look').addEventListener('change',()=>{applyLook();update()});
+
 /* ---------- views ---------- */
 function route(){
   const c=location.hash==='#correct';
@@ -604,7 +618,7 @@ addEventListener('hashchange',route);
 
 /* ---------- storage ---------- */
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SAVE_IDS=['units','windu','tempu','cdist','preset','tsize','mils','kd','mag','cal','plane','wind','clock','ang','kz','maxr','step','pellet','mv','wt','bc','sh','zero','click','temp','alt','cv1','cv2','cd'];
+const SAVE_IDS=['look','units','windu','tempu','cdist','preset','tsize','mils','kd','mag','cal','plane','wind','clock','ang','kz','maxr','step','pellet','mv','wt','bc','sh','zero','click','temp','alt','cv1','cv2','cd'];
 const SETUP=['mv','wt','bc','sh','zero','click','tempu','temp','alt','cal','plane'];
 function saveState(){const o={known:$('mKnown').checked};SAVE_IDS.forEach(i=>o[i]=$(i).value);store.set('agb-state',o)}
 function loadState(){
@@ -674,7 +688,7 @@ $('findbc').addEventListener('click',()=>{
 
 loadState();
 {const sh=store.get('agb-sheet');if(sh&&Array.isArray(sh.shots)&&Array.isArray(sh.aim))sheet=sh}
-profList();render();route();
+applyLook();profList();render();route();
 /* offline: only where the page is hosted as its own site */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$|claudeusercontent/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }

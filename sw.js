@@ -1,5 +1,5 @@
 // Keeps the app working with no signal. Bump VERSION when any file changes.
-const VERSION = 'agb-v3';
+const VERSION = 'agb-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
