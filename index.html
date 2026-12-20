@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Airgun ballistics</title>
-<meta name="claude:search" content="An airgun ballistics calculator for the range. Read a target in mildots at any scope magnification to get the distance, then see how many quarter-inch clicks to dial for pellet drop and wind drift, or how many dots to hold. Includes a printable-style dope card table and a trajectory chart with zero points and kill-zone band, in a clean black, white and yellow layout with a plain scope view. Also known as a pellet trajectory solver, mil-dot rangefinder or scope click calculator.">
+<meta name="claude:search" content="An airgun ballistics calculator. Range a target with mildots at any scope magnification, then get the scope clicks or dots of hold for pellet drop and wind, with a wind direction dial. A shot correction page turns impacts tapped on an A4 sheet with a 1 cm grid into scope clicks. Includes a dope card and trajectory chart in a clean black, white and yellow layout. Also called a pellet trajectory solver or mil-dot rangefinder.">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ballistics">
@@ -32,7 +32,7 @@ p{margin:0 0 12px;max-width:70ch}
 .alt{background:var(--pan);border-block:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
 nav{display:flex;gap:4px 24px;margin-bottom:24px}
-nav a{color:var(--mut);font-weight:500;font-size:15px;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav a{flex:none;color:var(--mut);font-weight:500;font-size:15px;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
 nav a:hover{color:var(--ink);border-color:var(--acc)}
 .scroll{overflow-x:auto}
 label,.f{display:block;font-size:14px;color:var(--mut);font-weight:500}
@@ -63,6 +63,18 @@ button.pri:hover{filter:brightness(.95)}
 .seg input{width:18px;min-height:0;accent-color:var(--acc)}
 .seg label:has(:checked){border-color:var(--acc);background:#1c1802}
 .sub{margin-top:16px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:4px}
+.wind{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
+@media(max-width:480px){.wind{grid-template-columns:minmax(0,1fr)}#wdial{max-width:240px;margin:0 auto}}
+#wdial{width:100%;display:block;touch-action:none;cursor:pointer}
+#wtext{font-size:15px;color:#d4d4d8;margin:0}
+#wtext b{color:#fff}
+nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+#sheet{width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation;cursor:crosshair}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 16px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px;color:var(--mut)}
+.stat b{display:block;font:700 clamp(30px,5vw,42px)/1.1 Poppins,system-ui,sans-serif;color:var(--ink);margin:4px 0 2px}
+#correct .seg label:has(:checked){background:var(--hl)}
 #dotsIn>label:first-child{grid-column:1/-1}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
 .row label{flex:1 1 150px;max-width:280px}
@@ -92,9 +104,9 @@ footer{font-size:14px;color:var(--mut)}
       <select id="units"><option value="imp">Yards, fps, inches</option><option value="met">Metres, m/s, mm</option></select>
     </label>
   </div>
-  <nav class="scroll"><a href="#trajectory">Trajectory</a><a href="#dope">Dope card</a><a href="#setup">Rifle and pellet</a></nav>
+  <nav class="scroll"><a href="#calculator">Calculator</a><a href="#trajectory">Trajectory</a><a href="#dope">Dope card</a><a href="#setup">Rifle and pellet</a><a href="#correct">Shot correction</a></nav>
 
-  <div class="hgrid">
+  <div class="hgrid" id="calculator">
     <div>
       <svg id="scope" viewBox="-160 -160 320 320" role="img" aria-label="Scope view with mildot reticle showing where to hold on the target"></svg>
       <div class="read"><span class="big" id="rng">–</span><span id="rngu"></span></div>
@@ -144,9 +156,9 @@ footer{font-size:14px;color:var(--mut)}
       </div>
 
       <div class="grid sub">
-        <label>Wind, <span data-u="wind"></span>
-          <input id="wind" type="number" step="any" min="0" inputmode="decimal" value="5">
-        </label>
+        <div class="f"><span>Wind speed</span>
+          <div class="pair"><input id="wind" type="number" step="any" min="0" inputmode="decimal" value="5" aria-label="Wind speed"><select id="windu" aria-label="Wind speed unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="ms">m/s</option></select></div>
+        </div>
         <label>Wind from
           <select id="clock"></select>
         </label>
@@ -154,12 +166,17 @@ footer{font-size:14px;color:var(--mut)}
           <input id="ang" type="number" step="1" min="-80" max="80" inputmode="numeric" value="0">
         </label>
       </div>
+      <div class="wind">
+        <svg id="wdial" viewBox="-110 -110 220 220" role="img" aria-label="Wind dial: tap or drag to set where the wind comes from"></svg>
+        <p id="wtext"></p>
+      </div>
       <p class="note sub">Most second focal plane scopes have true mildots at their highest power or at 10×. Check the manual. On a first focal plane scope the dots are true at every power.</p>
     </div>
   </div>
 </div>
 </header>
 
+<div id="calcBody">
 <section id="trajectory" class="band">
 <div class="wrap">
   <h2 id="trTitle">Trajectory</h2>
@@ -213,7 +230,7 @@ footer{font-size:14px;color:var(--mut)}
         <option value="0.1">0.1 mil</option>
       </select>
     </label>
-    <label>Temperature, <span data-u="temp"></span><input id="temp" type="number" step="any" inputmode="decimal" value="59"></label>
+    <div class="f"><span>Temperature</span><div class="pair"><input id="temp" type="number" step="any" inputmode="decimal" value="59" aria-label="Temperature"><select id="tempu" aria-label="Temperature unit"><option value="F">°F</option><option value="C">°C</option></select></div></div>
     <label>Altitude, <span data-u="alt"></span><input id="alt" type="number" step="any" inputmode="decimal" value="0"></label>
   </div>
   <p class="note sub">Many scopes marked “¼ in at 100 yd” really move ¼ MOA, which is 0.26 in. If your group walks off when you dial a lot of clicks, try the other setting.</p>
@@ -235,6 +252,42 @@ footer{font-size:14px;color:var(--mut)}
   <p>Point-mass model with the G1 drag curve, corrected for temperature and altitude. Shot angle uses the rifleman's rule. Wind counts only the crosswind part. Always check the card on paper at the range, and change the BC until it matches where your pellets land.</p>
 </div>
 </footer>
+</div>
+
+<section id="correct" class="band" hidden>
+<div class="wrap">
+  <h2>Shot correction</h2>
+  <p>Aim at the centre cross of an A4 sheet with a 1 cm grid. Tap where each pellet landed. The app finds the centre of your group and tells you how many clicks move it onto your aim point.</p>
+  <div class="hgrid">
+    <div>
+      <svg id="sheet" viewBox="-15 -11 233 317" role="img" aria-label="A4 sheet with a 1 cm grid. Tap to mark where each pellet landed."></svg>
+      <p class="note" id="sampleNote" style="text-align:center;margin-top:8px">The four shots on the sheet are a sample. Clear them and tap your own.</p>
+    </div>
+    <div>
+      <div class="seg" role="radiogroup" aria-label="What a tap marks">
+        <label><input type="radio" name="tap" id="tShot" checked> Tap marks a shot</label>
+        <label><input type="radio" name="tap" id="tAim"> Tap moves the aim point</label>
+      </div>
+      <div class="grid">
+        <label>Distance to the paper, <span data-u="dist"></span><input id="cdist" type="number" step="any" min="1" inputmode="decimal" value="30"></label>
+        <label>Scope click<select id="cclick"></select></label>
+      </div>
+      <div class="res">
+        <div class="stat">Dial elevation<b id="cE">–</b><span id="cEs">clicks</span></div>
+        <div class="stat">Dial windage<b id="cW">–</b><span id="cWs">clicks</span></div>
+      </div>
+      <p class="lede" id="cDetail"></p>
+      <p class="note" id="cGroup"></p>
+      <div class="row">
+        <button type="button" id="cUndo">Undo last shot</button>
+        <button type="button" id="cClear">Clear shots</button>
+        <button type="button" id="cCentre">Aim point back to centre</button>
+      </div>
+      <p class="note">Clicks move where the pellet lands: up raises it, right moves it right. After dialing, shoot a new group on a fresh sheet to check.</p>
+    </div>
+  </div>
+</div>
+</section>
 
 <script>
 {
@@ -244,7 +297,11 @@ const cdOf=m=>{if(m>=2)return .5934;for(let i=1;i<G1.length;i++)if(m<=G1[i][0]){
 
 /* units: [imperial label, metric label, metric per imperial] */
 const UN={vel:['fps','m/s',.3048],small:['in','mm',25.4],dist:['yd','m',.9144],wind:['mph','m/s',.44704],alt:['ft','m',.3048],temp:['°F','°C'],en:['ft·lb','J',1.35582]};
-const KIND={mv:'vel',sh:'small',zero:'dist',tsize:'small',kd:'dist',wind:'wind',alt:'alt',temp:'temp',step:'dist',maxr:'dist',kz:'small',cv1:'vel',cv2:'vel',cd:'dist'};
+const KIND={mv:'vel',sh:'small',zero:'dist',tsize:'small',kd:'dist',alt:'alt',step:'dist',maxr:'dist',kz:'small',cv1:'vel',cv2:'vel',cd:'dist',cdist:'dist'};
+const WU={mph:[1,'mph'],kmh:[1.609344,'km/h'],ms:[.44704,'m/s']};
+const windMph=()=>(num('wind')||0)/WU[$('windu').value][0];
+const tempF=()=>$('tempu').value==='C'?num('temp')*9/5+32:num('temp');
+let prevWU='mph',prevTU='F';
 let cur='imp';
 const met=()=>cur==='met';
 const toM=(k,v)=>k==='temp'?(v-32)*5/9:v*UN[k][2];
@@ -276,7 +333,7 @@ $('clock').value='3';
 
 /* ---------- ballistics ---------- */
 function params(){
-  const T=imp('temp')+459.67,h=imp('alt');
+  const T=tempF()+459.67,h=imp('alt');
   return {mv:imp('mv'),bc:num('bc'),sh:imp('sh'),zero:imp('zero'),wt:num('wt'),
     rho:Math.pow(Math.max(.1,1-6.8754e-6*h),5.2559)*518.67/T,c:49.0223*Math.sqrt(T)};
 }
@@ -392,12 +449,14 @@ function render(){
   document.querySelectorAll('[data-u]').forEach(e=>e.textContent=ul(e.dataset.u));
   const mag=num('mag'),cal=num('cal'),ffp=$('plane').value==='ffp';
   $('magv').textContent=`${mag}×`;
+  prevWU=$('windu').value;prevTU=$('tempu').value;$('cclick').value=$('click').value;
+  drawDial();if(!$('correct').hidden)drawSheet();
   $('cal').disabled=ffp;
   const known=$('mKnown').checked;
   $('dotsIn').hidden=known;$('knownIn').hidden=!known;
   const dotMil=ffp?1:cal/mag;
   const P=params(),clickM=parseFloat($('click').value);
-  const W={ang:num('ang')||0,cross:(imp('wind')||0)*1.46667*Math.sin(num('clock')*Math.PI/6)};
+  const W={ang:num('ang')||0,cross:windMph()*1.46667*Math.sin(num('clock')*Math.PI/6)};
   const maxYd=dI(num('maxr'));
   const mils=num('mils');
   let R=known?dI(num('kd')):imp('tsize')*27.7778/(mils*dotMil);
@@ -449,16 +508,104 @@ function render(){
   const cells=rows.map(([d,q])=>[+d.toFixed(1),(q.path>0?'+':'')+sm(q.path),clk(q.elev/clickM,'U','D'),clk(q.wind/clickM,'R','L'),fx(q.elev/dotMil,1),fx(q.wind/dotMil,1),met()?fx(q.v*.3048,0):fx(q.v,0),met()?fx(q.e*1.35582,1):fx(q.e,1),q.t.toFixed(3)]);
   $('tbl').innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${cells.map((c,i)=>`<tr class="${Math.abs(rows[i][1].elev/clickM)<.5?'z':''}${i===near?' on':''}">${c.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
   const clickName=$('click').selectedOptions[0].textContent;
-  const sub=`${met()?fx(P.mv*.3048,0):fx(P.mv,0)} ${vU}, ${P.wt} gr, BC ${P.bc}, scope ${sm(P.sh)} ${pU} over bore, zero ${fx(dd(P.zero),1)} ${u}, clicks ${clickName}, wind ${num('wind')} ${ul('wind')} from ${num('clock')} o’clock${W.ang?`, shot angle ${W.ang}°`:''}.`;
+  const sub=`${met()?fx(P.mv*.3048,0):fx(P.mv,0)} ${vU}, ${P.wt} gr, BC ${P.bc}, scope ${sm(P.sh)} ${pU} over bore, zero ${fx(dd(P.zero),1)} ${u}, clicks ${clickName}, wind ${num('wind')} ${WU[$('windu').value][1]} from ${num('clock')} o’clock${W.ang?`, shot angle ${W.ang}°`:''}.`;
   $('dopeSub').textContent=sub;
   copyText=['Airgun dope card',sub,head.join('\t'),...cells.map(c=>c.join('\t'))].join('\n');
 }
 let copyText='';
 
+/* ---------- wind dial ---------- */
+function drawDial(){
+  const c=+$('clock').value,sp=num('wind')||0,th=c*Math.PI/6,R=66;
+  const P=(r,a)=>[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)];
+  let o=`<circle r="104" fill="#111113" stroke="#3f3f46" stroke-width="2"/>`;
+  for(let h=1;h<=12;h++){const a=h*Math.PI/6,[x,y]=P(84,a),[x1,y1]=P(100,a),[x2,y2]=P(94,a),on=h===c;
+    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#52525b" stroke-width="2"/>`;
+    o+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="${on?17:14}" font-weight="${on?700:500}" fill="${on?'#FECE14':'#a1a1aa'}">${h}</text>`}
+  o+=`<line x1="0" y1="0" x2="0" y2="-60" stroke="#71717a" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  o+=`<text x="0" y="-48" text-anchor="middle" font-size="11" fill="#a1a1aa" transform="translate(-14 0) rotate(-90 0 -48)">target</text>`;
+  const [sx,sy]=P(R,th),[ex,ey]=P(R-14,th+Math.PI),[hx,hy]=P(R,th+Math.PI),a1=P(R-18,th+Math.PI+.22),a2=P(R-18,th+Math.PI-.22);
+  o+=`<g opacity="${sp>0?1:.3}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#FECE14" stroke-width="7" stroke-linecap="round"/>`;
+  o+=`<polygon points="${hx},${hy} ${a1} ${a2}" fill="#FECE14"/><circle cx="${sx}" cy="${sy}" r="8" fill="#111113" stroke="#FECE14" stroke-width="3"/></g>`;
+  o+=`<circle r="9" fill="#f9fafb"/><text x="0" y="26" text-anchor="middle" font-size="11" fill="#d4d4d8">you</text>`;
+  $('wdial').innerHTML=o;
+  const to=(c+6-1)%12+1,f=Math.abs(Math.sin(th)),dir=Math.sin(th)>.01?'left':Math.sin(th)<-.01?'right':'';
+  const val=f>.99?'Full value':f>.8?'Nearly full value':f>.4?'Half value':'No crosswind';
+  $('wtext').innerHTML=`Wind from <b>${c} o’clock</b>, blowing toward <b>${to} o’clock</b>.<br>${val}${dir&&sp>0?`: it pushes the pellet ${dir}.`:'.'}${f>.01&&f<.99&&sp>0?` About ${Math.round(f*100)}% of the wind counts.`:''}`;
+}
+{
+  const d=$('wdial');let down=false;
+  const pick=e=>{const m=d.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+    if(Math.hypot(q.x,q.y)<12)return;let h=Math.round(Math.atan2(q.x,-q.y)/(Math.PI/6));h=((h%12)+12)%12||12;
+    if(+$('clock').value!==h){$('clock').value=String(h);$('clock').dispatchEvent(new Event('input',{bubbles:true}))}};
+  d.addEventListener('pointerdown',e=>{down=true;try{d.setPointerCapture(e.pointerId)}catch(x){}pick(e)});
+  d.addEventListener('pointermove',e=>{if(down)pick(e)});
+  addEventListener('pointerup',()=>down=false);
+}
+
+/* ---------- shot correction on an A4 sheet ---------- */
+const SAMPLE={shots:[[99,157],[103,161],[96,163],[101,166]],aim:[105,148.5],sample:true};
+let sheet=JSON.parse(JSON.stringify(SAMPLE));
+function drawSheet(){
+  const [ax,ay]=sheet.aim;
+  let o=`<rect width="210" height="297" fill="#fff" stroke="#9ca3af" stroke-width=".6"/>`;
+  for(let x=5;x<=205;x+=10){const mj=(x-105)%50===0;o+=`<line x1="${x}" y1="0" x2="${x}" y2="297" stroke="${mj?'#9ca3af':'#dbe0e6'}" stroke-width="${mj?.6:.3}"/>`;if(mj)o+=`<text x="${x}" y="-3" font-size="5.5" text-anchor="middle" fill="var(--mut)">${(x-105)/10}</text>`}
+  for(let y=8.5;y<=297;y+=10){const mj=Math.abs((y-148.5)%50)<.01;o+=`<line x1="0" y1="${y}" x2="210" y2="${y}" stroke="${mj?'#9ca3af':'#dbe0e6'}" stroke-width="${mj?.6:.3}"/>`;if(mj)o+=`<text x="-3" y="${y+2}" font-size="5.5" text-anchor="end" fill="var(--mut)">${(148.5-y)/10}</text>`}
+  o+=`<circle cx="105" cy="148.5" r="10" fill="none" stroke="#111827" stroke-width=".7"/>`;
+  o+=`<path d="M${ax-9} ${ay}H${ax+9}M${ax} ${ay-9}V${ay+9}" stroke="#111827" stroke-width="1.1"/><circle cx="${ax}" cy="${ay}" r="2.2" fill="none" stroke="#111827" stroke-width=".8"/>`;
+  const n=sheet.shots.length;
+  if(n){const [gx,gy]=centre();
+    o+=`<line x1="${gx}" y1="${gy}" x2="${ax}" y2="${ay}" stroke="#DC2626" stroke-width=".7" stroke-dasharray="2 1.5"/>`;
+    sheet.shots.forEach(([x,y],i)=>{o+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#FECE14" stroke="#111827" stroke-width=".6"/>`});
+    if(n>1)o+=`<path d="M${gx-4} ${gy-4}L${gx+4} ${gy+4}M${gx+4} ${gy-4}L${gx-4} ${gy+4}" stroke="#DC2626" stroke-width="1.3"/>`;}
+  $('sheet').innerHTML=o;
+  $('sampleNote').hidden=!sheet.sample;
+  correction();
+}
+const centre=()=>{const n=sheet.shots.length;return[sheet.shots.reduce((a,p)=>a+p[0],0)/n,sheet.shots.reduce((a,p)=>a+p[1],0)/n]};
+const cmT=mm=>`${(mm/10).toFixed(1)} cm`+(met()?'':` (${(mm/25.4).toFixed(2)} in)`);
+function correction(){
+  const n=sheet.shots.length,yd=imp('cdist'),m=yd*.9144,ck=parseFloat($('click').value);
+  if(!n||!(m>0)){$('cE').textContent=$('cW').textContent='–';$('cDetail').textContent=n?'Enter the distance to the paper.':'Tap the sheet where your pellets landed.';$('cGroup').textContent='';return}
+  const [gx,gy]=centre(),dx=gx-sheet.aim[0],dy=sheet.aim[1]-gy;      /* mm: + right, + high */
+  const e=-(dy/m)/ck,w=-(dx/m)/ck;
+  $('cE').textContent=Math.round(e)?`${Math.abs(Math.round(e))} ${e>0?'up':'down'}`:'None';
+  $('cW').textContent=Math.round(w)?`${Math.abs(Math.round(w))} ${w>0?'right':'left'}`:'None';
+  $('cEs').textContent=Math.round(e)?'clicks':'on target';$('cWs').textContent=Math.round(w)?'clicks':'on target';
+  const parts=[];if(Math.abs(dy)>=.5)parts.push(`${cmT(Math.abs(dy))} ${dy<0?'low':'high'}`);if(Math.abs(dx)>=.5)parts.push(`${cmT(Math.abs(dx))} ${dx<0?'left':'right'}`);
+  $('cDetail').textContent=`${n>1?'The centre of your group':'Your shot'} is ${parts.length?parts.join(' and ')+' of':'on'} the aim point at ${fx(dd(yd),1)} ${ul('dist')}. One click moves the impact ${(ck*m).toFixed(1)} mm at this distance.`;
+  let sp=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)sp=Math.max(sp,Math.hypot(sheet.shots[i][0]-sheet.shots[j][0],sheet.shots[i][1]-sheet.shots[j][1]));
+  $('cGroup').textContent=n>1?`${n} shots. Group size, centre to centre of the two widest shots: ${cmT(sp)}, which is ${(sp/m).toFixed(2)} mil.`:'Mark a few more shots for a better answer: one shot can be a flyer.';
+}
+$('sheet').addEventListener('pointerdown',e=>{
+  const m=$('sheet').getScreenCTM();if(!m)return;
+  const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  if(q.x<0||q.y<0||q.x>210||q.y>297)return;
+  const pt=[Math.round(q.x*2)/2,Math.round(q.y*2)/2];
+  if(sheet.sample){sheet.shots=[];sheet.sample=false}
+  if($('tAim').checked)sheet.aim=pt;else sheet.shots.push(pt);
+  store.set('agb-sheet',sheet);drawSheet();
+});
+$('cUndo').addEventListener('click',()=>{sheet.shots.pop();sheet.sample=false;store.set('agb-sheet',sheet);drawSheet()});
+$('cClear').addEventListener('click',()=>{sheet.shots=[];sheet.sample=false;store.set('agb-sheet',sheet);drawSheet()});
+$('cCentre').addEventListener('click',()=>{sheet.aim=[105,148.5];store.set('agb-sheet',sheet);drawSheet()});
+$('cclick').innerHTML=$('click').innerHTML;
+$('cclick').addEventListener('change',()=>{$('click').value=$('cclick').value;update()});
+
+/* ---------- views ---------- */
+function route(){
+  const c=location.hash==='#correct';
+  $('calculator').hidden=c;$('calcBody').hidden=c;$('correct').hidden=!c;
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash===(c?'#correct':'#calculator'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(c)drawSheet();
+  else if(location.hash&&location.hash!=='#calculator'){try{document.querySelector(location.hash)?.scrollIntoView()}catch(x){}}
+}
+addEventListener('hashchange',route);
+
 /* ---------- storage ---------- */
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SAVE_IDS=['units','preset','tsize','mils','kd','mag','cal','plane','wind','clock','ang','kz','maxr','step','pellet','mv','wt','bc','sh','zero','click','temp','alt','cv1','cv2','cd'];
-const SETUP=['mv','wt','bc','sh','zero','click','temp','alt','cal','plane'];
+const SAVE_IDS=['units','windu','tempu','cdist','preset','tsize','mils','kd','mag','cal','plane','wind','clock','ang','kz','maxr','step','pellet','mv','wt','bc','sh','zero','click','temp','alt','cv1','cv2','cd'];
+const SETUP=['mv','wt','bc','sh','zero','click','tempu','temp','alt','cal','plane'];
 function saveState(){const o={known:$('mKnown').checked};SAVE_IDS.forEach(i=>o[i]=$(i).value);store.set('agb-state',o)}
 function loadState(){
   const o=store.get('agb-state');if(!o)return;
@@ -486,6 +633,8 @@ $('units').addEventListener('change',()=>{
   if(old!==cur)Object.keys(KIND).forEach(i=>{if(isFinite(v[i]))setImp(i,v[i])});
   update();
 });
+$('windu').addEventListener('change',()=>{const v=num('wind');if(isFinite(v))$('wind').value=+(v/WU[prevWU][0]*WU[$('windu').value][0]).toFixed(1);prevWU=$('windu').value;update()});
+$('tempu').addEventListener('change',()=>{const v=num('temp'),u=$('tempu').value;if(isFinite(v)&&u!==prevTU)$('temp').value=+(u==='C'?(v-32)*5/9:v*9/5+32).toFixed(1);prevTU=u;update()});
 $('preset').addEventListener('change',()=>{const t=TARGETS[+$('preset').value];if(t[1])setImp('tsize',t[1]);update()});
 $('pellet').addEventListener('change',()=>{const p=PELLETS[+$('pellet').value];if(p[1]){$('wt').value=p[1];$('bc').value=p[2]}update()});
 document.querySelectorAll('[data-for]').forEach(b=>b.addEventListener('click',()=>{
@@ -505,6 +654,7 @@ $('psave').addEventListener('click',()=>{
 $('pdel').addEventListener('click',()=>{const n=$('prof').value;if(!n)return;const p=store.get('agb-prof')||{};delete p[n];store.set('agb-prof',p);profList()});
 $('prof').addEventListener('change',()=>{
   const o=(store.get('agb-prof')||{})[$('prof').value];if(!o)return;
+  if(o.tempu==null)$('tempu').value='F';
   SETUP.forEach(i=>{if(o[i]==null)return;if(KIND[i])setImp(i,o[i]);else $(i).value=o[i]});
   $('pellet').value='0';update();
 });
@@ -522,7 +672,9 @@ $('findbc').addEventListener('click',()=>{
   update();
 });
 
-loadState();profList();render();
+loadState();
+{const sh=store.get('agb-sheet');if(sh&&Array.isArray(sh.shots)&&Array.isArray(sh.aim))sheet=sh}
+profList();render();route();
 /* offline: only where the page is hosted as its own site */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$|claudeusercontent/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }

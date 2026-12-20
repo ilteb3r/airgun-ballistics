@@ -5,6 +5,8 @@ A ballistics calculator for airgun shooting that works offline at the range.
 - **Mildot ranging** at any scope magnification. On second focal plane scopes it corrects for the power the dots are true at.
 - **Scope clicks** to dial for pellet drop and wind drift. Clicks can be ¼ in at 100 yd, ¼ MOA or 0.1 mil.
 - **Holdover in dots**, if you'd rather hold than dial.
+- **Wind dial** showing where the wind comes from and where it blows, with wind in mph, km/h or m/s and temperature in °F or °C.
+- **Shot correction**: tap where your pellets landed on an A4 sheet with a 1 cm grid, and it tells you the clicks to move your group onto the aim point.
 - **Dope card** with a Copy button.
 - **Trajectory chart** with both zero crossings and the range where the pellet stays inside your kill zone.
 - **Finds your BC** from two chrono readings.
