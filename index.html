@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light!important;--acc:#FECE14;--danger:#DC2626;--bg:#ffffff;--ink:#111827;--mut:#4b5563;--pan:#f9fafb;--line:#e5e7eb;--hl:#fff4bf;--traj:#111827;--hbg:#ffffff;--hink:#111827;--hmut:#4b5563;--hpan:#f9fafb;--hline:#e5e7eb;--hfield:#ffffff;--dial:#f9fafb;--dline:#d1d5db;--tick:#9ca3af;--big:#111827;--bigu:#FECE14}
+:root{color-scheme:light!important;--acc:#FECE14;--danger:#DC2626;--bg:#ffffff;--ink:#111827;--mut:#4b5563;--pan:#f9fafb;--line:#e5e7eb;--acc:#C62828;--accInk:#ffffff;--accEdge:#ffffff;--bandOp:.14;--hl:#fde4e4;--traj:#111827;--hbg:#ffffff;--hink:#111827;--hmut:#4b5563;--hpan:#f9fafb;--hline:#e5e7eb;--hfield:#ffffff;--dial:#f9fafb;--dline:#d1d5db;--tick:#9ca3af;--big:#111827;--bigu:#C62828}
 /* dark: when the phone is dark (unless light is picked), when the viewer asks for dark, or when picked here */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-look=light]){color-scheme:dark!important;--bg:#0b0c0e;--ink:#f3f4f6;--mut:#9ca3af;--pan:#141518;--line:#2a2d33;--hl:#3a3104;--traj:#FECE14;--hbg:#000000;--hink:#f9fafb;--hmut:#a1a1aa;--hpan:#111113;--hline:#2e2e33;--hfield:#111113;--dial:#111113;--dline:#3f3f46;--tick:#52525b;--big:#FECE14;--bigu:transparent}}
-:root[data-theme=dark]:not([data-look=light]),:root[data-look=dark]{color-scheme:dark!important;--bg:#0b0c0e;--ink:#f3f4f6;--mut:#9ca3af;--pan:#141518;--line:#2a2d33;--hl:#3a3104;--traj:#FECE14;--hbg:#000000;--hink:#f9fafb;--hmut:#a1a1aa;--hpan:#111113;--hline:#2e2e33;--hfield:#111113;--dial:#111113;--dline:#3f3f46;--tick:#52525b;--big:#FECE14;--bigu:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-look=light]){color-scheme:dark!important;--bg:#0b0c0e;--ink:#f3f4f6;--mut:#9ca3af;--pan:#141518;--line:#2a2d33;--acc:#FECE14;--accInk:#111827;--accEdge:#111827;--bandOp:.35;--hl:#3a3104;--traj:#FECE14;--hbg:#000000;--hink:#f9fafb;--hmut:#a1a1aa;--hpan:#111113;--hline:#2e2e33;--hfield:#111113;--dial:#111113;--dline:#3f3f46;--tick:#52525b;--big:#FECE14;--bigu:transparent}}
+:root[data-theme=dark]:not([data-look=light]),:root[data-look=dark]{color-scheme:dark!important;--bg:#0b0c0e;--ink:#f3f4f6;--mut:#9ca3af;--pan:#141518;--line:#2a2d33;--acc:#FECE14;--accInk:#111827;--accEdge:#111827;--bandOp:.35;--hl:#3a3104;--traj:#FECE14;--hbg:#000000;--hink:#f9fafb;--hmut:#a1a1aa;--hpan:#111113;--hline:#2e2e33;--hfield:#111113;--dial:#111113;--dline:#3f3f46;--tick:#52525b;--big:#FECE14;--bigu:transparent}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -45,7 +45,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
 input:disabled{opacity:.5}
 button{cursor:pointer;width:auto;padding:0 16px;font-weight:600}
 button:active{transform:translateY(1px)}
-button.pri{background:var(--acc);border-color:var(--acc);color:#111827}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 button.pri:hover{filter:brightness(.95)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
@@ -90,7 +90,7 @@ tr.on td{background:var(--hl)}
 .note{font-size:14px;color:var(--mut)}
 #chart{width:100%;height:340px;display:block;margin:8px 0 16px}
 .lede{font-size:17px}
-.lede b{background:var(--acc);color:#111827;padding:0 6px;border-radius:4px;font-weight:600}
+.lede b{background:var(--acc);color:var(--accInk);padding:0 6px;border-radius:4px;font-weight:600}
 .warn{color:var(--danger);font-weight:600}
 footer{font-size:14px;color:var(--mut)}
 @media(max-width:600px){th,td{padding:8px 9px}td{font-size:14px}}
@@ -413,7 +413,7 @@ function drawScope(holdD,windD,milsSeen,tg){
 <path d="M-152 0H${-5*s}M${5*s} 0H152M0 ${5*s}V152M0 -152V${-5*s}" stroke-width="6" fill="none"/>
 ${dots}
 </g>
-<circle cx="${tx}" cy="${ty}" r="6" fill="#FECE14" stroke="#111827" stroke-width="2"/>
+<circle cx="${tx}" cy="${ty}" r="6" fill="var(--acc)" stroke="#111827" stroke-width="2"/>
 </g>
 <circle r="${R}" fill="none" stroke="#3f3f46" stroke-width="6"/>`;
 }
@@ -435,7 +435,7 @@ function drawChart(){
   for(let v=0;v<=dd(maxYd)+1e-6;v+=xs){const x=X(dI(v));o+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${h-B}" stroke="${line}"/><text x="${x}" y="${h-B+20}" fill="${mut}" font-size="13" text-anchor="middle">${+v.toFixed(1)}</text>`}
   const sY=met()?25.4:1;
   for(let v=Math.ceil(y0*sY/yst)*yst;v<=y1*sY;v+=yst){const y=Y(v/sY);o+=`<line x1="${L}" x2="${w-Rm}" y1="${y}" y2="${y}" stroke="${line}" stroke-dasharray="2 4"/><text x="${L-8}" y="${y+4}" fill="${mut}" font-size="13" text-anchor="end">${+v.toFixed(2)}</text>`}
-  o+=`<rect x="${L}" y="${Y(kzr)}" width="${w-L-Rm}" height="${Y(-kzr)-Y(kzr)}" fill="#FECE14" opacity=".35"/>`;
+  o+=`<rect x="${L}" y="${Y(kzr)}" width="${w-L-Rm}" height="${Y(-kzr)-Y(kzr)}" fill="var(--acc)" style="opacity:var(--bandOp)"/>`;
   o+=`<line x1="${L}" x2="${w-Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-width="1.5"/>`;
   o+=`<text x="${w-Rm}" y="${Y(0)-8}" fill="currentColor" font-size="13" text-anchor="end">line of sight</text>`;
   if(rangedYd&&rangedYd<=maxYd){const x=X(rangedYd);o+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${h-B}" stroke="currentColor" stroke-dasharray="5 4"/><text x="${x+6}" y="${T+14}" fill="currentColor" font-size="13" font-weight="600">ranged ${fx(dd(rangedYd),1)} ${ul('dist')}</text>`}
@@ -527,13 +527,13 @@ function drawDial(){
   let o=`<circle r="104" fill="var(--dial)" stroke="var(--dline)" stroke-width="2"/>`;
   for(let h=1;h<=12;h++){const a=h*Math.PI/6,[x,y]=P(84,a),[x1,y1]=P(100,a),[x2,y2]=P(94,a),on=h===c;
     o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tick)" stroke-width="2"/>`;
-    if(on)o+=`<circle cx="${x}" cy="${y}" r="12" fill="#FECE14"/>`;
-    o+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="${on?16:14}" font-weight="${on?700:500}" fill="${on?'#111827':'var(--mut)'}">${h}</text>`}
+    if(on)o+=`<circle cx="${x}" cy="${y}" r="12" fill="var(--acc)"/>`;
+    o+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="${on?16:14}" font-weight="${on?700:500}" fill="${on?'var(--accInk)':'var(--mut)'}">${h}</text>`}
   o+=`<line x1="0" y1="0" x2="0" y2="-60" stroke="var(--tick)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
   o+=`<text x="0" y="-48" text-anchor="middle" font-size="11" fill="var(--mut)" transform="translate(-14 0) rotate(-90 0 -48)">target</text>`;
   const [sx,sy]=P(R,th),[ex,ey]=P(R-14,th+Math.PI),[hx,hy]=P(R,th+Math.PI),a1=P(R-18,th+Math.PI+.22),a2=P(R-18,th+Math.PI-.22);
-  o+=`<g opacity="${sp>0?1:.3}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#111827" stroke-width="10" stroke-linecap="round"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#FECE14" stroke-width="6" stroke-linecap="round"/>`;
-  o+=`<polygon points="${hx},${hy} ${a1} ${a2}" fill="#FECE14" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="8" fill="#FECE14" stroke="#111827" stroke-width="2"/></g>`;
+  o+=`<g opacity="${sp>0?1:.3}"><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--accEdge)" stroke-width="10" stroke-linecap="round"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/>`;
+  o+=`<polygon points="${hx},${hy} ${a1} ${a2}" fill="var(--acc)" stroke="var(--accEdge)" stroke-width="2" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="8" fill="var(--acc)" stroke="var(--accEdge)" stroke-width="2"/></g>`;
   o+=`<circle r="9" fill="var(--ink)"/><text x="0" y="26" text-anchor="middle" font-size="11" fill="var(--mut)">you</text>`;
   $('wdial').innerHTML=o;
   const to=(c+6-1)%12+1,f=Math.abs(Math.sin(th)),dir=Math.sin(th)>.01?'left':Math.sin(th)<-.01?'right':'';
@@ -562,9 +562,9 @@ function drawSheet(){
   o+=`<path d="M${ax-9} ${ay}H${ax+9}M${ax} ${ay-9}V${ay+9}" stroke="#111827" stroke-width="1.1"/><circle cx="${ax}" cy="${ay}" r="2.2" fill="none" stroke="#111827" stroke-width=".8"/>`;
   const n=sheet.shots.length;
   if(n){const [gx,gy]=centre();
-    o+=`<line x1="${gx}" y1="${gy}" x2="${ax}" y2="${ay}" stroke="#DC2626" stroke-width=".7" stroke-dasharray="2 1.5"/>`;
-    sheet.shots.forEach(([x,y],i)=>{o+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#FECE14" stroke="#111827" stroke-width=".6"/>`});
-    if(n>1)o+=`<path d="M${gx-4} ${gy-4}L${gx+4} ${gy+4}M${gx+4} ${gy-4}L${gx-4} ${gy+4}" stroke="#DC2626" stroke-width="1.3"/>`;}
+    o+=`<line x1="${gx}" y1="${gy}" x2="${ax}" y2="${ay}" stroke="#1d4ed8" stroke-width=".7" stroke-dasharray="2 1.5"/>`;
+    sheet.shots.forEach(([x,y],i)=>{o+=`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--acc)" stroke="#111827" stroke-width=".6"/>`});
+    if(n>1)o+=`<path d="M${gx-4} ${gy-4}L${gx+4} ${gy+4}M${gx+4} ${gy-4}L${gx-4} ${gy+4}" stroke="#1d4ed8" stroke-width="1.6"/>`;}
   $('sheet').innerHTML=o;
   $('sampleNote').hidden=!sheet.sample;
   correction();
